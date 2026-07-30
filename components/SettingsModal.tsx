@@ -52,7 +52,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
               </button>
               <button
                 onClick={() => setLocalSettings({ ...localSettings, theme: 'dark' })}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-black transition-all ${localSettings.theme === 'dark' || !localSettings.theme ? 'bg-white dark:bg-neutral-700 text-brand-655 dark:text-brand-300 text-brand-600 dark:text-white shadow-xl' : 'text-neutral-500 dark:hover:text-neutral-300'}`}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-black transition-all ${localSettings.theme === 'dark' || !localSettings.theme ? 'bg-white dark:bg-neutral-700 text-brand-600 dark:text-white shadow-xl' : 'text-neutral-500 dark:hover:text-neutral-300'}`}
               >
                 <Moon size={16} /> 黑暗模式
               </button>
@@ -72,14 +72,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
               className="w-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl px-5 py-3.5 text-sm text-neutral-800 dark:text-neutral-200 focus:border-brand-500 focus:outline-none transition-all placeholder:text-neutral-400 dark:placeholder:text-neutral-600"
             />
             <div className="space-y-2">
-              <span className="text-[10px] font-bold text-neutral-400 block uppercase tracking-wider">💡 快速载入核心预设模型：</span>
+              <span className="text-[10px] font-bold text-neutral-400 block uppercase tracking-wider">快速载入核心预设模型：</span>
               <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash' },
-                  { id: 'gemini-3.5-pro', name: 'Gemini 3.5 Pro' },
-                  { id: 'deepseek-chat', name: 'DeepSeek Chat' },
                   { id: 'gpt-4o', name: 'GPT-4o' },
-                  { id: 'claude-3-5-sonnet', name: 'Claude 3.5' }
+                  { id: 'gpt-4o-mini', name: 'GPT-4o Mini' },
+                  { id: 'deepseek-chat', name: 'DeepSeek Chat' },
+                  { id: 'claude-3-5-sonnet', name: 'Claude 3.5' },
+                  { id: 'qwen-plus', name: 'Qwen Plus' }
                 ].map((chip) => (
                   <button
                     key={chip.id}
@@ -114,7 +114,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
                   type="text"
                   value={localSettings.baseUrl || ''}
                   onChange={(e) => setLocalSettings({ ...localSettings, baseUrl: e.target.value })}
-                  placeholder="例如：https://api.deepseek.com/v1 (留空则默认使用 Gemini)"
+                  placeholder="例如：https://api.deepseek.com/v1 (留空则默认使用 OpenAI)"
                   className="w-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl px-5 py-3.5 text-xs text-neutral-800 dark:text-neutral-200 focus:border-brand-500 focus:outline-none transition-all placeholder:text-neutral-400 dark:placeholder:text-neutral-600"
                 />
               </div>
@@ -125,14 +125,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
                   type="password"
                   value={localSettings.apiKey || ''}
                   onChange={(e) => setLocalSettings({ ...localSettings, apiKey: e.target.value })}
-                  placeholder="请输入您的私有 API Key (留空默认使用系统内置 Gemini 密钥)"
+                  placeholder="请输入您的私有 API Key (留空则使用服务端环境变量)"
                   className="w-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl px-5 py-3.5 text-xs text-neutral-800 dark:text-neutral-200 focus:border-brand-500 focus:outline-none transition-all placeholder:text-neutral-400 dark:placeholder:text-neutral-600"
                 />
               </div>
             </div>
 
-            <div className="bg-brand-500/5 dark:bg-brand-500/2 p-4 rounded-2xl border border-brand-500/10 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-              💡 <strong>极速配置指南</strong>：如果您希望使用 DeepSeek、通义千问、Kimi 等服务，只需将 API Key 填入，Base URL 填入对应提供商接口（如 <code>https://api.deepseek.com/v1</code>），模型标识点击或输入对应名即可无缝切换！
+            <div className="bg-brand-500/5 dark:bg-brand-500/20 p-4 rounded-2xl border border-brand-500/10 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+              <strong>极速配置指南</strong>：如果您希望使用 DeepSeek、通义千问、Kimi 等服务，只需将 API Key 填入，Base URL 填入对应提供商接口（如 <code>https://api.deepseek.com/v1</code>），模型标识点击或输入对应名即可无缝切换！
             </div>
           </div>
 
@@ -145,7 +145,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
               value={localSettings.systemInstruction || ''}
               onChange={(e) => setLocalSettings({ ...localSettings, systemInstruction: e.target.value })}
               placeholder="例如：你是一位严厉的 GTD 专家..."
-              className="w-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl px-5 py-4 text-sm text-neutral-850 dark:text-neutral-200 focus:border-brand-500 focus:outline-none transition-all min-h-[120px] resize-none"
+              className="w-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl px-5 py-4 text-sm text-neutral-800 dark:text-neutral-200 focus:border-brand-500 focus:outline-none transition-all min-h-[120px] resize-none"
             />
           </div>
         </div>

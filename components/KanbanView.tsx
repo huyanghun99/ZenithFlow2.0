@@ -97,7 +97,7 @@ const KanbanView: React.FC<KanbanViewProps> = ({ tasks, projects, onTaskUpdate, 
 
                 {/* Vertical Title */}
                 <div className="flex-1 flex flex-col items-center justify-center pointer-events-none z-10">
-                  <h3 className="text-[10px] font-black text-neutral-550 dark:text-gray-500 uppercase tracking-widest [writing-mode:vertical-lr] rotate-180 whitespace-nowrap">
+                  <h3 className="text-[10px] font-black text-neutral-500 dark:text-gray-500 uppercase tracking-widest [writing-mode:vertical-lr] rotate-180 whitespace-nowrap">
                     {col.label}
                   </h3>
                 </div>
@@ -113,7 +113,7 @@ const KanbanView: React.FC<KanbanViewProps> = ({ tasks, projects, onTaskUpdate, 
               key={col.id}
               onDrop={(e) => handleDrop(e, col.id)}
               onDragOver={handleDragOver}
-              className="w-72 flex flex-col bg-neutral-50/50 dark:bg-neutral-800/20 rounded-xl border border-neutral-205 dark:border-neutral-800/60 h-full shadow-inner transition-all duration-300"
+              className="w-72 flex flex-col bg-neutral-50/50 dark:bg-neutral-800/20 rounded-xl border border-neutral-200 dark:border-neutral-800/60 h-full shadow-inner transition-all duration-300"
             >
               <div className="p-3 border-b border-neutral-200 dark:border-neutral-800/50 flex items-center justify-between">
                 <div className="flex items-center gap-2">

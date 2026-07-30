@@ -17,7 +17,7 @@ const App: React.FC = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [aiSettings, setAiSettings] = useState<AISettings>({ 
-    model: 'gemini-3-flash-preview', 
+    model: 'gpt-4o-mini', 
     temperature: 1, 
     theme: 'dark' 
   });

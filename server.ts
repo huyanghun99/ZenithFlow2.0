@@ -1,7 +1,6 @@
 import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { GoogleGenAI, Type } from "@google/genai";
 
 async function startServer() {
   const app = express();
@@ -10,22 +9,13 @@ async function startServer() {
   // Accept JSON requests
   app.use(express.json());
 
-  // Initialize the Gemini SDK securely with User-Agent for standard telemetry
-  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+  // LLM API Key — unified env var with fallbacks
+  const apiKey = process.env.LLM_API_KEY || process.env.OPENAI_API_KEY || process.env.API_KEY;
   if (!apiKey) {
-    console.warn("WARNING: GEMINI_API_KEY is not defined in the environment. Please configure it in your Secrets settings.");
+    console.warn("WARNING: LLM_API_KEY is not defined in the environment. Configure it in .env or app settings.");
   }
 
-  const ai = new GoogleGenAI({
-    apiKey: apiKey || "",
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      }
-    }
-  });
-
-  // Helper to generate content from either Gemini or any OpenAI-compatible provider
+  // Unified LLM content generation via OpenAI-compatible protocol
   async function generateLLMContent({
     prompt,
     systemInstruction,
@@ -37,110 +27,61 @@ async function startServer() {
     settings: any;
     jsonMode?: boolean;
   }): Promise<string> {
-    const modelName = settings?.model || 'gemini-3.5-flash';
+    const modelName = settings?.model || 'gpt-4o-mini';
     const customApiKey = settings?.apiKey;
     const customBaseUrl = settings?.baseUrl;
     const temperature = typeof settings?.temperature === 'number' ? settings.temperature : 1.0;
 
-    const isCustomEndpoint = !!customBaseUrl;
-    const isNonGeminiModel = modelName && !modelName.toLowerCase().includes("gemini");
+    let finalBaseUrl = customBaseUrl || 'https://api.openai.com/v1';
+    finalBaseUrl = finalBaseUrl.replace(/\/+$/, ''); // Strip trailing slash
 
-    if (isCustomEndpoint || isNonGeminiModel) {
-      // 1. OpenAI-compatible route
-      let finalBaseUrl = customBaseUrl || 'https://api.openai.com/v1';
-      finalBaseUrl = finalBaseUrl.replace(/\/+$/, ''); // Strip trailing slash
-      
-      const finalApiKey = customApiKey || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY || process.env.API_KEY || '';
-      
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-      };
-      if (finalApiKey) {
-        headers["Authorization"] = `Bearer ${finalApiKey}`;
-      }
+    const finalApiKey = customApiKey || apiKey || '';
 
-      const messages: any[] = [];
-      if (systemInstruction) {
-        messages.push({ role: "system", content: systemInstruction });
-      }
-      messages.push({ role: "user", content: prompt });
-
-      const requestBody: any = {
-        model: modelName,
-        messages: messages,
-        temperature: temperature,
-      };
-
-      if (jsonMode) {
-        requestBody.response_format = { type: "json_object" };
-      }
-
-      console.log(`[ZenithFlow Engine] Dispatching Custom LLM: ${modelName} via ${finalBaseUrl}/chat/completions`);
-      const res = await fetch(`${finalBaseUrl}/chat/completions`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(requestBody),
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`LLM custom endpoint returned ${res.status}: ${errText || res.statusText}`);
-      }
-
-      const json = await res.json();
-      const content = json.choices?.[0]?.message?.content;
-      if (!content) {
-        throw new Error("Received empty content from Custom LLM endpoint.");
-      }
-      return content;
-    } else {
-      // 2. Default Google Gemini SDK
-      let activeAi = ai;
-      if (customApiKey) {
-        activeAi = new GoogleGenAI({
-          apiKey: customApiKey,
-          httpOptions: {
-            headers: {
-              'User-Agent': 'aistudio-build-custom-key',
-            }
-          }
-        });
-      }
-
-      let resolvedModel = modelName;
-      if (resolvedModel === "gemini-3-flash-preview" || resolvedModel === "gemini-1.5-flash") {
-        resolvedModel = "gemini-3.5-flash";
-      } else if (resolvedModel === "gemini-3-pro-preview") {
-        resolvedModel = "gemini-3.1-pro-preview";
-      }
-
-      const config: any = {
-        systemInstruction,
-        temperature,
-      };
-
-      if (jsonMode) {
-        config.responseMimeType = "application/json";
-        config.responseSchema = {
-          type: Type.ARRAY,
-          items: {
-            type: Type.STRING,
-          },
-        };
-      }
-
-      const response = await activeAi.models.generateContent({
-        model: resolvedModel,
-        contents: prompt,
-        config,
-      });
-
-      return response.text || "";
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (finalApiKey) {
+      headers["Authorization"] = `Bearer ${finalApiKey}`;
     }
+
+    const messages: any[] = [];
+    if (systemInstruction) {
+      messages.push({ role: "system", content: systemInstruction });
+    }
+    messages.push({ role: "user", content: prompt });
+
+    const requestBody: any = {
+      model: modelName,
+      messages: messages,
+      temperature: temperature,
+    };
+
+    if (jsonMode) {
+      requestBody.response_format = { type: "json_object" };
+    }
+
+    console.log(`[ZenithFlow] LLM request: ${modelName} via ${finalBaseUrl}/chat/completions`);
+    const res = await fetch(`${finalBaseUrl}/chat/completions`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(requestBody),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`LLM endpoint returned ${res.status}: ${errText || res.statusText}`);
+    }
+
+    const json = await res.json();
+    const content = json.choices?.[0]?.message?.content;
+    if (!content) {
+      throw new Error("Received empty content from LLM endpoint.");
+    }
+    return content;
   }
 
-  // API Controller Route: AI Subtask Breakdown Plan
-  app.post("/api/gemini/breakdown", async (req, res) => {
+  // API Route: AI Subtask Breakdown
+  app.post("/api/ai/breakdown", async (req, res) => {
     try {
       const { taskTitle, settings } = req.body;
       if (!taskTitle) {
@@ -149,12 +90,8 @@ async function startServer() {
 
       const defaultSystemInstruction = "You are an expert productivity coach designed to help users break down, optimize, and streamline their daily workflow.";
       const systemInstruction = settings?.systemInstruction || defaultSystemInstruction;
-      
-      const isCustom = !!settings?.baseUrl || (settings?.model && !settings.model.toLowerCase().includes("gemini"));
-      let prompt = `你是一位 GTD 生产力专家。 将以下任务拆解为 3-5 个具体的、可执行的子任务。 任务: "${taskTitle}"`;
-      if (isCustom) {
-        prompt += `。请务必将输出格式化为一个标准的 JSON 字符串数组，例如：["子任务一", "子任务二", "子任务三"]。请不要输出任何多余的段落、解释或 markdown 包裹块，直接返回合法的 JSON。`;
-      }
+
+      const prompt = `你是一位 GTD 生产力专家。将以下任务拆解为 3-5 个具体的、可执行的子任务。任务: "${taskTitle}"。请务必将输出格式化为一个标准的 JSON 字符串数组，例如：["子任务一", "子任务二", "子任务三"]。请不要输出任何多余的段落、解释或 markdown 包裹块，直接返回合法的 JSON。`;
 
       const rawText = await generateLLMContent({
         prompt,
@@ -203,8 +140,8 @@ async function startServer() {
     }
   });
 
-  // API Controller Route: AI GTD Prioritization Coach
-  app.post("/api/gemini/prioritize", async (req, res) => {
+  // API Route: AI GTD Prioritization Coach
+  app.post("/api/ai/prioritize", async (req, res) => {
     try {
       const { tasks, settings } = req.body;
       if (!Array.isArray(tasks) || tasks.length === 0) {
@@ -226,7 +163,7 @@ async function startServer() {
       const prompt = `你是一位生产力教练。
         分析以下任务列表，并根据紧迫性和重要性建议当前最应该关注的 3 个任务。
         请用中文回答，保持简洁并具有激励性。
-        
+
         任务列表:
         ${taskSummaries}`;
 
@@ -265,7 +202,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[ZenithFlow Engine] Running securely at http://localhost:${PORT}`);
+    console.log(`[ZenithFlow] Server running at http://localhost:${PORT}`);
   });
 }
 

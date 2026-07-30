@@ -58,13 +58,13 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose, o
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="输入项目名称..."
-              className="w-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-4 py-3 text-neutral-850 dark:text-white focus:border-brand-500 focus:outline-none transition-all"
+              className="w-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-4 py-3 text-neutral-800 dark:text-white focus:border-brand-500 focus:outline-none transition-all"
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-505 dark:text-gray-500 uppercase tracking-wider mb-3">标志颜色</label>
+            <label className="block text-xs font-semibold text-neutral-500 dark:text-gray-500 uppercase tracking-wider mb-3">标志颜色</label>
             <div className="flex flex-wrap gap-3">
               {PRESET_COLORS.map((c) => (
                 <button

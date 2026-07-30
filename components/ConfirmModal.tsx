@@ -51,9 +51,9 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
   const getConfirmButtonClasses = () => {
     switch (type) {
       case 'danger':
-        return 'bg-red-550 bg-red-500 hover:bg-red-600 focus:ring-red-500/30 text-white';
+        return 'bg-red-500 bg-red-500 hover:bg-red-600 focus:ring-red-500/30 text-white';
       case 'warning':
-        return 'bg-amber-550 bg-amber-500 hover:bg-amber-600 focus:ring-amber-500/30 text-white';
+        return 'bg-amber-500 bg-amber-500 hover:bg-amber-600 focus:ring-amber-500/30 text-white';
       case 'info':
       default:
         return 'bg-brand-500 hover:bg-brand-400 focus:ring-brand-500/20 text-neutral-900';

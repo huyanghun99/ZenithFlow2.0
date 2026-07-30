@@ -151,7 +151,7 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
             onClick={() => setIsTimerOpen(!isTimerOpen)}
             className={`flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full border transition-all duration-300 active:scale-95 ${
               isActive 
-                ? 'bg-red-500/10 text-red-655 text-red-600 dark:text-red-400 border-red-500/30' 
+                ? 'bg-red-500/10 text-red-600 text-red-600 dark:text-red-400 border-red-500/30' 
                 : isTimerOpen 
                   ? 'border-brand-500 bg-white dark:bg-neutral-800 ring-4 ring-brand-500/10 text-brand-600 dark:text-brand-400 shadow-xl' 
                   : 'bg-neutral-50 dark:bg-neutral-800/50 border-neutral-200 dark:border-neutral-700 hover:border-neutral-300 dark:hover:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300'
@@ -201,7 +201,7 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
                     </button>
                     <button 
                       onClick={resetTimer} 
-                      className="w-11 h-11 rounded-full bg-neutral-100 dark:bg-neutral-850 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all flex items-center justify-center hover:scale-105 active:scale-95 border border-neutral-200 dark:border-neutral-700"
+                      className="w-11 h-11 rounded-full bg-neutral-100 dark:bg-neutral-800 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all flex items-center justify-center hover:scale-105 active:scale-95 border border-neutral-200 dark:border-neutral-700"
                     >
                       <RotateCcw size={16} />
                     </button>
@@ -230,19 +230,19 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
                   <div className="flex gap-2 w-full">
                     <button
                       onClick={() => adjustTime(-1)}
-                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-550 dark:text-neutral-450 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
+                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
                     >
                       -1 分钟
                     </button>
                     <button
                       onClick={() => adjustTime(1)}
-                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-550 dark:text-neutral-450 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
+                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
                     >
                       +1 分钟
                     </button>
                     <button
                       onClick={() => adjustTime(5)}
-                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-550 dark:text-neutral-450 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
+                      className="flex-1 py-1.5 px-2 border rounded-xl text-[9px] font-bold text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800 active:scale-95 hover:border-neutral-300 dark:hover:border-neutral-700 transition-all"
                     >
                       +5 分钟
                     </button>
@@ -256,7 +256,7 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
         <div className="relative">
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className={`flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-neutral-50 dark:bg-neutral-800/50 border transition-all duration-300 ${isMenuOpen ? 'border-brand-500 bg-white dark:bg-neutral-800 ring-4 ring-brand-500/10 shadow-xl' : 'border-neutral-200 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-500 hover:bg-neutral-105 hover:bg-neutral-100 dark:hover:bg-neutral-800'}`}
+            className={`flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-neutral-50 dark:bg-neutral-800/50 border transition-all duration-300 ${isMenuOpen ? 'border-brand-500 bg-white dark:bg-neutral-800 ring-4 ring-brand-500/10 shadow-xl' : 'border-neutral-200 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-500 hover:bg-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800'}`}
           >
             <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-700 flex items-center justify-center overflow-hidden border border-neutral-200 dark:border-neutral-600">
               <User size={16} className={isMenuOpen ? 'text-brand-400' : 'text-gray-400'} />
@@ -282,7 +282,7 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
                    </div>
                 </div>
                 
-                <div className="px-4 py-2 mt-2 text-[9px] font-black text-gray-400 dark:text-gray-655 uppercase tracking-widest">系统设置</div>
+                <div className="px-4 py-2 mt-2 text-[9px] font-black text-gray-400 dark:text-gray-600 uppercase tracking-widest">系统设置</div>
                 <button 
                   onClick={() => { setIsSettingsOpen(true); setIsMenuOpen(false); }}
                   className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-neutral-600 dark:text-gray-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-left"
@@ -293,7 +293,7 @@ const Header: React.FC<HeaderProps> = ({ aiSettings, onUpdateSettings }) => {
 
                 <div className="h-px bg-neutral-100 dark:bg-neutral-800 my-2 mx-2"></div>
                 
-                <div className="px-4 py-3 text-[9px] font-black text-gray-450 dark:text-gray-655 uppercase tracking-widest">数据库备份/恢复</div>
+                <div className="px-4 py-3 text-[9px] font-black text-gray-400 dark:text-gray-600 uppercase tracking-widest">数据库备份/恢复</div>
                 <button 
                   onClick={handleExport}
                   className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-neutral-600 dark:text-gray-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-left"

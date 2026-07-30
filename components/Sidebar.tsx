@@ -79,7 +79,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm transition-colors ${
         active 
           ? 'bg-neutral-200 dark:bg-neutral-800 text-brand-600 dark:text-brand-300 font-bold' 
-          : 'text-neutral-600 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-205/50 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+          : 'text-neutral-600 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
       }`}
     >
       <div className="flex items-center gap-2">
@@ -109,7 +109,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onChange={(e) => setQuickTaskTitle(e.target.value)}
             onKeyDown={handleQuickAdd}
             placeholder="快速收集任务..."
-            className="w-full bg-white dark:bg-neutral-800 text-neutral-805 dark:text-gray-200 text-xs rounded-lg pl-9 pr-3 py-2 border border-neutral-200 dark:border-neutral-700/50 focus:border-brand-500/50 focus:outline-none transition-all placeholder-neutral-400 dark:placeholder-gray-650 shadow-sm"
+            className="w-full bg-white dark:bg-neutral-800 text-neutral-800 dark:text-gray-200 text-xs rounded-lg pl-9 pr-3 py-2 border border-neutral-200 dark:border-neutral-700/50 focus:border-brand-500/50 focus:outline-none transition-all placeholder-neutral-400 dark:placeholder-gray-650 shadow-sm"
           />
         </div>
       </div>
@@ -127,7 +127,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         {/* Projects Section */}
         <div className="mt-4 px-2">
           <div className="flex items-center justify-between px-2 mb-2">
-             <span className="text-xs font-semibold text-neutral-550 dark:text-gray-500 uppercase tracking-wider">项目</span>
+             <span className="text-xs font-semibold text-neutral-500 dark:text-gray-500 uppercase tracking-wider">项目</span>
              <button onClick={handleOpenCreateProject} className="text-neutral-500 hover:text-brand-500 dark:hover:text-brand-400 p-1 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded transition-colors" title="新建项目">
                 <FolderPlus size={14} />
              </button>
@@ -151,7 +151,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                  
                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                    <button onClick={(e) => handleOpenEditProject(p, e)} className="p-1 hover:text-brand-500 dark:hover:text-brand-300" title="编辑"><Edit2 size={12} /></button>
-                   <button onClick={(e) => handleArchiveProject(p, e)} className="p-1 hover:text-amber-505 dark:hover:text-amber-300" title="归档"><ArchiveIcon size={12} /></button>
+                   <button onClick={(e) => handleArchiveProject(p, e)} className="p-1 hover:text-amber-500 dark:hover:text-amber-300" title="归档"><ArchiveIcon size={12} /></button>
                    <button onClick={(e) => { e.stopPropagation(); onDeleteProject(p.id); }} className="p-1 hover:text-red-500 dark:hover:text-red-400" title="删除"><Trash2 size={12} /></button>
                  </div>
               </div>
@@ -170,7 +170,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                {archivedProjects.map(p => (
                  <div key={p.id} className="flex items-center justify-between px-3 py-1.5 text-sm text-neutral-500 dark:text-gray-500">
                     <span className="truncate line-through">{p.name}</span>
-                    <button onClick={(e) => handleArchiveProject(p, e)} className="p-1 hover:text-brand-505 dark:hover:text-amber-300" title="取消归档"><ArchiveIcon size={12} /></button>
+                    <button onClick={(e) => handleArchiveProject(p, e)} className="p-1 hover:text-brand-500 dark:hover:text-amber-300" title="取消归档"><ArchiveIcon size={12} /></button>
                  </div>
                ))}
             </div>

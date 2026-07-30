@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { Task, Project, AISettings, RecurrenceType } from '../types';
-import { suggestTaskBreakdown, prioritizeTasks } from '../services/geminiService';
+import { suggestTaskBreakdown, prioritizeTasks } from '../services/aiService';
 import { Play, Pause, Square, Sparkles, Check, Clock, Bot, Calendar, LayoutGrid, PlusCircle, Repeat, History, Briefcase, ExternalLink, Trash2, ArrowRight } from 'lucide-react';
 import { format, addDays, addMonths, addWeeks } from 'date-fns';
 
@@ -134,7 +134,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                <Bot size={32} />
             </div>
             <h3 className="text-lg font-black text-neutral-800 dark:text-white mb-2 uppercase tracking-tight">专注实验室</h3>
-            <p className="text-neutral-450 dark:text-gray-500 text-xs font-bold uppercase tracking-widest mb-8">Focus Laboratory</p>
+            <p className="text-neutral-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest mb-8">Focus Laboratory</p>
             
             <button 
               onClick={async () => {
@@ -187,7 +187,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                 </select>
               </div>
               <div>
-                <label className="text-[10px] font-black text-neutral-505 dark:text-gray-600 uppercase tracking-widest mb-1.5 flex items-center gap-2"><Repeat size={10} /> 循环周期</label>
+                <label className="text-[10px] font-black text-neutral-500 dark:text-gray-600 uppercase tracking-widest mb-1.5 flex items-center gap-2"><Repeat size={10} /> 循环周期</label>
                 <select 
                   value={task.recurrence || 'none'}
                   onChange={(e) => onUpdateTask(task.id, { recurrence: e.target.value as RecurrenceType })}
@@ -208,7 +208,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[9px] font-bold text-neutral-450 dark:text-gray-500 block mb-1">开始日期 (含自此起)</label>
+                    <label className="text-[9px] font-bold text-neutral-400 dark:text-gray-500 block mb-1">开始日期 (含自此起)</label>
                     <input 
                       type="date"
                       value={task.startDate ? format(new Date(task.startDate), 'yyyy-MM-dd') : ''}
@@ -237,12 +237,12 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                           endDate: updatedEndDate
                         });
                       }}
-                      className="w-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-250 dark:border-neutral-800 rounded-xl text-xs font-bold text-neutral-800 dark:text-gray-300 px-3 py-2 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                      className="w-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs font-bold text-neutral-800 dark:text-gray-300 px-3 py-2 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
                     />
                   </div>
                   
                   <div>
-                    <label className="text-[9px] font-bold text-neutral-450 dark:text-gray-500 block mb-1">结束日期 (含至此止)</label>
+                    <label className="text-[9px] font-bold text-neutral-400 dark:text-gray-500 block mb-1">结束日期 (含至此止)</label>
                     <input 
                       type="date"
                       value={task.recurrenceEndDate ? format(new Date(task.recurrenceEndDate), 'yyyy-MM-dd') : ''}
@@ -253,7 +253,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                         parsedDate.setHours(23, 59, 59, 999);
                         onUpdateTask(task.id, { recurrenceEndDate: parsedDate });
                       }}
-                      className="w-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-250 dark:border-neutral-800 rounded-xl text-xs font-bold text-neutral-800 dark:text-gray-300 px-3 py-2 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                      className="w-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs font-bold text-neutral-800 dark:text-gray-300 px-3 py-2 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
                     />
                   </div>
                 </div>
@@ -277,7 +277,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
               </select>
             </div>
 
-            <div className="bg-neutral-100 d-bg-neutral bg-neutral-50 dark:bg-neutral-800/30 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800/80 shadow-inner">
+            <div className="bg-neutral-100 bg-neutral-50 dark:bg-neutral-800/30 p-4 rounded-2xl border border-neutral-200 dark:border-neutral-800/80 shadow-inner">
                <div className="flex justify-between items-center mb-4">
                   <label className="text-[10px] font-black text-neutral-500 dark:text-gray-500 uppercase tracking-wider flex items-center gap-2">
                     <History size={14} className="text-brand-500" /> 分段执行计划 (Sessions)
@@ -302,7 +302,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                         className={`px-3 py-2.5 rounded-xl text-[10px] flex justify-between items-center transition-all duration-300 cursor-pointer ${
                           isSelected 
                             ? 'bg-brand-500/15 border border-brand-500/35 text-brand-700 dark:text-brand-400 font-extrabold shadow-sm filter saturate-120' 
-                            : 'bg-white dark:bg-neutral-900/50 border border-neutral-150 dark:border-neutral-800/40 text-neutral-500 dark:text-gray-400 hover:border-brand-500/30 dark:hover:border-brand-500/40 hover:bg-neutral-50 dark:hover:bg-neutral-800/30 hover:scale-[1.01]'
+                            : 'bg-white dark:bg-neutral-900/50 border border-neutral-100 dark:border-neutral-800/40 text-neutral-500 dark:text-gray-400 hover:border-brand-500/30 dark:hover:border-brand-500/40 hover:bg-neutral-50 dark:hover:bg-neutral-800/30 hover:scale-[1.01]'
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -322,7 +322,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                   })}
                   {allSessions.length === 0 && (
                     <div className="py-4 text-center border-2 border-dashed border-neutral-200 dark:border-neutral-800 rounded-xl">
-                      <p className="text-[10px] text-neutral-400 dark:text-gray-750 font-black uppercase tracking-widest">单次任务</p>
+                      <p className="text-[10px] text-neutral-400 dark:text-gray-700 font-black uppercase tracking-widest">单次任务</p>
                     </div>
                   )}
                </div>
@@ -336,15 +336,15 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                   value={task.startDate ? format(new Date(task.startDate), 'HH:mm') : ''}
                   onClick={(e) => (e.currentTarget as any).showPicker?.()}
                   onChange={(e) => handleTimeChange('startDate', e.target.value)}
-                  className="flex-1 bg-neutral-55 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-black text-neutral-850 dark:text-gray-300 px-4 py-3 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] text-center focus:border-brand-500/50"
+                  className="flex-1 bg-neutral-50 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-black text-neutral-800 dark:text-gray-300 px-4 py-3 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] text-center focus:border-brand-500/50"
                 />
-                <ArrowRight size={14} className="text-neutral-405 dark:text-neutral-700 shrink-0" />
+                <ArrowRight size={14} className="text-neutral-400 dark:text-neutral-700 shrink-0" />
                 <input 
                   type="time"
                   value={task.endDate ? format(new Date(task.endDate), 'HH:mm') : ''}
                   onClick={(e) => (e.currentTarget as any).showPicker?.()}
                   onChange={(e) => handleTimeChange('endDate', e.target.value)}
-                  className="flex-1 bg-neutral-55 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-black text-neutral-850 dark:text-gray-300 px-4 py-3 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] text-center focus:border-brand-500/50"
+                  className="flex-1 bg-neutral-50 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-black text-neutral-800 dark:text-gray-300 px-4 py-3 cursor-pointer [color-scheme:light] dark:[color-scheme:dark] text-center focus:border-brand-500/50"
                 />
               </div>
               {task.startDate && (
@@ -381,7 +381,7 @@ const RightPanel: React.FC<RightPanelProps> = ({ task, tasks, projects, onUpdate
                  <button 
                   onClick={handleAIBreakdown} 
                   disabled={aiLoading} 
-                  className="w-full flex items-center justify-center gap-3 py-3 px-5 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-705 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-widest transition-all border border-neutral-200 dark:border-neutral-700 active:scale-95 shadow-lg group disabled:opacity-50"
+                  className="w-full flex items-center justify-center gap-3 py-3 px-5 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-700 dark:text-gray-300 rounded-xl text-xs font-black uppercase tracking-widest transition-all border border-neutral-200 dark:border-neutral-700 active:scale-95 shadow-lg group disabled:opacity-50"
                  >
                    {aiLoading ? <span className="animate-pulse">正在生成...</span> : <><Bot size={16} className="text-brand-600 dark:text-brand-500 group-hover:scale-110" /> 智能分解为子任务</>}
                  </button>

@@ -1,5 +1,4 @@
 
-import initSqlJs from 'sql.js';
 import { Task, Project, AISettings } from '../types';
 
 let db: any = null;
@@ -8,6 +7,8 @@ let useFallback = false;
 const DB_NAME = 'ZenithFlow_Persistent_Storage';
 const STORE_NAME = 'sqlite_blobs';
 const DB_KEY = 'zenith_main_sqlite';
+
+const SQL_WASM_PATH = '/sql-wasm.wasm';
 
 // --- IndexedDB Helpers (For SQLite Backup) ---
 const getIDB = (): Promise<IDBDatabase> => {
@@ -84,24 +85,28 @@ const ls = {
   }
 };
 
+// 动态加载 sql.js 模块
+async function loadSqlJs(): Promise<any> {
+  const mod = await import('sql.js');
+  const initFn = (mod as any).default || mod;
+  const SQL = await initFn({
+    locateFile: () => SQL_WASM_PATH,
+  });
+  return SQL;
+}
+
 export const dbService = {
   async init() {
     console.log("Initializing Database Service...");
-    
+
     // Safety timeout: If SQLite takes too long (e.g. 3s), switch to fallback
-    const timeoutPromise = new Promise((_, reject) => 
+    const timeoutPromise = new Promise((_, reject) =>
       setTimeout(() => reject(new Error("SQLite init timeout")), 3000)
     );
 
     const initSqlitePromise = async () => {
-      const wasmUrl = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.wasm';
-      const response = await fetch(wasmUrl);
-      if (!response.ok) throw new Error("WASM fetch failed");
-      const wasmBinary = await response.arrayBuffer();
+      const SQL = await loadSqlJs();
 
-      const initFn = typeof initSqlJs === 'function' ? initSqlJs : (initSqlJs as any).default;
-      const SQL = await initFn({ wasmBinary });
-      
       const savedData = await loadFromIDB();
       if (savedData) {
         try {
@@ -123,7 +128,6 @@ export const dbService = {
     } catch (e) {
       console.warn("SQLite engine failed or timed out. Switching to LocalStorage fallback.", e);
       useFallback = true;
-      // No schema creation needed for LocalStorage, uses JSON structure directly
     }
   },
 
@@ -179,7 +183,7 @@ export const dbService = {
   },
 
   async save() {
-    if (useFallback) return; // LocalStorage saves immediately on operation
+    if (useFallback) return;
     if (!db) return;
     try {
       const data = db.export();
@@ -213,13 +217,9 @@ export const dbService = {
     try {
       const buffer = await file.arrayBuffer();
       const uint8Array = new Uint8Array(buffer);
-      
-      const wasmUrl = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.wasm';
-      const wasmBinary = await fetch(wasmUrl).then(res => res.arrayBuffer());
-      
-      const initFn = typeof initSqlJs === 'function' ? initSqlJs : (initSqlJs as any).default;
-      const SQL = await initFn({ wasmBinary });
-      
+
+      const SQL = await loadSqlJs();
+
       db = new SQL.Database(uint8Array);
       await this.save();
       window.location.reload();
@@ -229,8 +229,8 @@ export const dbService = {
   },
 
   async getSettings(): Promise<AISettings> {
-    const defaultSettings: AISettings = { model: 'gemini-3-flash-preview', temperature: 1, theme: 'dark' };
-    
+    const defaultSettings: AISettings = { model: 'gpt-4o-mini', temperature: 1, theme: 'dark' };
+
     if (useFallback) {
       return ls.get(LS_KEYS.SETTINGS, defaultSettings);
     }
@@ -310,7 +310,6 @@ export const dbService = {
   async getTasks(): Promise<Task[]> {
     if (useFallback) {
       const tasks = ls.get<any[]>(LS_KEYS.TASKS, []);
-      // Revive dates
       return tasks.map(t => ({
         ...t,
         startDate: t.startDate ? new Date(t.startDate) : undefined,
@@ -355,26 +354,26 @@ export const dbService = {
     }
     if (!db) return;
     db.run(
-      `INSERT OR REPLACE INTO tasks 
-      (id, title, description, status, context, projectId, startDate, endDate, dependencies, progress, estimatedDuration, isAllDay, parentTaskId, recurrence, recurrenceEndDate, createdAt, tags) 
+      `INSERT OR REPLACE INTO tasks
+      (id, title, description, status, context, projectId, startDate, endDate, dependencies, progress, estimatedDuration, isAllDay, parentTaskId, recurrence, recurrenceEndDate, createdAt, tags)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        t.id, 
-        t.title, 
-        t.description || null, 
-        t.status, 
-        t.context || null, 
-        t.projectId || null, 
-        t.startDate?.toISOString() || null, 
-        t.endDate?.toISOString() || null, 
-        JSON.stringify(t.dependencies || []), 
-        t.progress, 
-        t.estimatedDuration, 
-        t.isAllDay ? 1 : 0, 
+        t.id,
+        t.title,
+        t.description || null,
+        t.status,
+        t.context || null,
+        t.projectId || null,
+        t.startDate?.toISOString() || null,
+        t.endDate?.toISOString() || null,
+        JSON.stringify(t.dependencies || []),
+        t.progress,
+        t.estimatedDuration,
+        t.isAllDay ? 1 : 0,
         t.parentTaskId || null,
         t.recurrence || 'none',
         t.recurrenceEndDate?.toISOString() || null,
-        t.createdAt.toISOString(), 
+        t.createdAt.toISOString(),
         JSON.stringify(t.tags || [])
       ]
     );

@@ -27,7 +27,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, projectColor, projectN
       className={`
         group relative flex flex-col gap-2 p-3 rounded-lg border transition-all cursor-grab active:cursor-grabbing
         ${isDone 
-          ? 'opacity-50 bg-neutral-50 dark:bg-neutral-900/50 border-neutral-150 dark:border-neutral-800' 
+          ? 'opacity-50 bg-neutral-50 dark:bg-neutral-900/50 border-neutral-100 dark:border-neutral-800' 
           : 'opacity-100 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700/50 hover:border-brand-500 dark:hover:border-brand-400/50 hover:shadow-lg hover:shadow-neutral-100 dark:hover:shadow-black/20'}
         ${compact ? 'text-xs' : 'text-sm'}
       `}

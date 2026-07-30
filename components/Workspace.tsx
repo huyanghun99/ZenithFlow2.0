@@ -80,7 +80,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
   return (
     <main className="flex-1 flex flex-col min-w-0 bg-white dark:bg-neutral-900 relative">
       <div className="flex items-center gap-6 px-6 py-3 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
-        <div className="flex bg-neutral-100 dark:bg-neutral-800/40 p-1 rounded-xl border border-neutral-250 dark:border-neutral-700/30 flex-shrink-0">
+        <div className="flex bg-neutral-100 dark:bg-neutral-800/40 p-1 rounded-xl border border-neutral-200 dark:border-neutral-700/30 flex-shrink-0">
           <div className="flex gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -92,7 +92,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     isActive 
                       ? 'bg-white dark:bg-neutral-700 text-brand-600 dark:text-brand-400 shadow-sm shadow-black/5 dark:shadow-black/10' 
-                      : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-gray-300 hover:bg-neutral-205/50 hover:bg-neutral-200/20 dark:hover:bg-neutral-700/20'
+                      : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-gray-300 hover:bg-neutral-200/50 hover:bg-neutral-200/20 dark:hover:bg-neutral-700/20'
                   }`}
                 >
                   <Icon size={14} />
@@ -111,7 +111,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                <div className="flex items-center gap-2">
                  <button 
                    onClick={() => setCurrentDate(d => addDays(d, calendarMode === 'month' ? -30 : calendarMode === 'week' ? -7 : -1))}
-                   className="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded text-neutral-450 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white"
+                   className="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded text-neutral-400 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white"
                  >
                    <ChevronLeft size={18} />
                  </button>
@@ -120,7 +120,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                  </span>
                  <button 
                    onClick={() => setCurrentDate(d => addDays(d, calendarMode === 'month' ? 30 : calendarMode === 'week' ? 7 : 1))}
-                   className="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded text-neutral-450 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white"
+                   className="p-1.5 hover:bg-neutral-200 dark:hover:bg-neutral-800 rounded text-neutral-400 dark:text-gray-400 hover:text-neutral-950 dark:hover:text-white"
                  >
                    <ChevronRight size={18} />
                  </button>
@@ -143,12 +143,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                <span className="text-[10px] text-neutral-400 dark:text-gray-500 italic">包含无日期任务</span>
                <button 
                  onClick={handleAutoFitRange}
-                 className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800/80 dark:hover:bg-neutral-800 text-neutral-550 hover:text-brand-650 dark:hover:text-brand-400 active:scale-95 border border-neutral-200 dark:border-neutral-700/60 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow"
+                 className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800/80 dark:hover:bg-neutral-800 text-neutral-500 hover:text-brand-600 dark:hover:text-brand-400 active:scale-95 border border-neutral-200 dark:border-neutral-700/60 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow"
                  title="自动调整时间范围以容纳所有已计划任务"
                >
                  自动伸缩范围
                </button>
-               <div className="flex items-center gap-2 bg-neutral-101 bg-neutral-100 dark:bg-neutral-800/40 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800">
+               <div className="flex items-center gap-2 bg-neutral-100 bg-neutral-100 dark:bg-neutral-800/40 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800">
                   <span className="text-[10px] text-neutral-500 dark:text-gray-500 font-bold uppercase">范围</span>
                   <div className="flex items-center gap-2">
                     <input 

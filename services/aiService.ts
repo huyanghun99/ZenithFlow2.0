@@ -2,7 +2,7 @@ import { Task, AISettings } from "../types";
 
 export const suggestTaskBreakdown = async (taskTitle: string, settings: AISettings): Promise<string[]> => {
   try {
-    const response = await fetch("/api/gemini/breakdown", {
+    const response = await fetch("/api/ai/breakdown", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -23,7 +23,7 @@ export const suggestTaskBreakdown = async (taskTitle: string, settings: AISettin
 
 export const prioritizeTasks = async (tasks: Task[], settings: AISettings): Promise<string> => {
   try {
-    const response = await fetch("/api/gemini/prioritize", {
+    const response = await fetch("/api/ai/prioritize", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
